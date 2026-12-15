@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-017-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0170",
+  "ontologySha256": "0e753e3e12664b0e659c31d8108be616fd5a2c4451649003d0293e4de6c3bd89",
+  "ontologyMetadataSha256": "5a35e9b103424ca984ecbc7f7947c65f82a2600448142f2bf6c581d19d44f719",
+  "sdkTreeSha256": "1bad90064e5e28e7d27b691f593dd4ef5ebcf59f9e128598af0e8ebe432f1fd7",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e7f72085e848223ff09482e21a35bc78e898a7ab8c99cf431decc2e4306d8cb3"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "133107655fcbcc44073251191c4d339730ac4c7e057062439a67923b8ce5d145"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "dc290c88c5adfa86d8e01b88941aea969b045fa0dd5df4ab919f477a491e1003"
+    },
+    {
+      "path": "sdk/ontology/actions/conductWildlifeSurvey.ts",
+      "sha256": "50dd2f9a5ebfe0685cf86f5c65e62e7f8956a4d5d76168ded6d4dec612d6fad8"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateForApproval.ts",
+      "sha256": "e2c7f16fd7c59ccbb9d503e133aa25747114e76cfdc654b57ad6bcfdb36c5665"
+    },
+    {
+      "path": "sdk/ontology/actions/executeComplianceAudit.ts",
+      "sha256": "525382828c9a3f12fff5083db5055dd047f922239f3615b1942e0483c0a47276"
+    },
+    {
+      "path": "sdk/ontology/actions/generateHarvestSchedule.ts",
+      "sha256": "51e15161512b953e4c9bc088633b2fb7ddfec23b1b0c9a10ae84ae9e5b1d5f1e"
+    },
+    {
+      "path": "sdk/ontology/actions/logHarvestRecord.ts",
+      "sha256": "c2bdb038c1d60c829053482c817bc694d4b63864f309dfcccc83b5499ad9c05b"
+    },
+    {
+      "path": "sdk/ontology/actions/submitHarvestRequest.ts",
+      "sha256": "d3b8c8781ed3ff22a623ba2044b8a21f7c20f701af7bcd21d856b2b875375bfb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c120bdf444a9860ac3161a87195f8b8915fb1511aa4eb6e31fa3c90ebc118676"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3b6f97115450923323fa7337e63c4732b3ab6b88abcab4f0fe1bc5c98a68ae3b"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceAudit.ts",
+      "sha256": "ffbb084fcf2aa89538350acfd31908c7bc55ee3a6b8f6735db00f31918d81413"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldOperation.ts",
+      "sha256": "4a11b85a1a19e592c63b8e6cf48777fee1a07a0ad05b88d68ff3e59bf172c2f3"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestRecord.ts",
+      "sha256": "b55d0ed17f828be04f3cb01a963f24fcace91701552bab92bf87736e9668f3e9"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestRequest.ts",
+      "sha256": "fb0f213f3c7c99609d52d3f712b82dc30e42c0343bf435a8d1c859afc7e239a6"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestSchedule.ts",
+      "sha256": "5994e8cab414686556d60e66cf683e00ee8c5b24c71d8bdc97120a55fecc7180"
+    },
+    {
+      "path": "sdk/ontology/objects/WildlifeSurvey.ts",
+      "sha256": "b231de22d1a6690be88202ccf51918c0180f789da11c903004fa4caa5e44df46"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

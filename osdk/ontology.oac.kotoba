@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0170
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.huntingtrappingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0170")
+  (:iri-base "https://itonami.cloud/ns/hunting-trapping-coordination#")
+
+  (class :hunting-trapping-coordination/HarvestRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:hunting-trapping-coordination/DomainGovernedArtifact])
+    (:primary-key :hunting-trapping-coordination/requestId)
+    (:required [:hunting-trapping-coordination/requestId :hunting-trapping-coordination/speciesCode :hunting-trapping-coordination/requestedQuantity :hunting-trapping-coordination/targetRegion :hunting-trapping-coordination/requestedSeason :hunting-trapping-coordination/submittedAt :hunting-trapping-coordination/urgencyLevel])
+    (:invariant "Every HarvestRequest must carry a valid speciesCode and a non-zero requestedQuantity before entering the pipeline.")
+    (:meaning "Entry point for the coordination pipeline; validates and normalizes incoming harvest requests before survey dispatch."))
+
+  (class :hunting-trapping-coordination/WildlifeSurvey
+    (:extends [:kotoba/Resource])
+    (:implements [:hunting-trapping-coordination/DomainGovernedArtifact])
+    (:primary-key :hunting-trapping-coordination/surveyId)
+    (:required [:hunting-trapping-coordination/surveyId :hunting-trapping-coordination/regionCode :hunting-trapping-coordination/populationEstimate :hunting-trapping-coordination/habitatConditionScore :hunting-trapping-coordination/conservationFlag :hunting-trapping-coordination/surveyedAt :hunting-trapping-coordination/methodology :hunting-trapping-coordination/requestId])
+    (:invariant "A survey with conservationFlag=true must block any downstream HarvestSchedule generation for the affected region.")
+    (:meaning "Independent survey actor that assesses population density and habitat conditions without influencing harvest decisions."))
+
+  (class :hunting-trapping-coordination/HarvestSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:hunting-trapping-coordination/DomainGovernedArtifact])
+    (:primary-key :hunting-trapping-coordination/scheduleId)
+    (:required [:hunting-trapping-coordination/scheduleId :hunting-trapping-coordination/quotaAllocated :hunting-trapping-coordination/seasonWindowStart :hunting-trapping-coordination/seasonWindowEnd :hunting-trapping-coordination/trapSetbackIntervalDays :hunting-trapping-coordination/advisoryStatus :hunting-trapping-coordination/generatedAt :hunting-trapping-coordination/surveyId])
+    (:invariant "Advisory output must never exceed the quotaAllocated derived from survey population estimates minus a safety margin.")
+    (:meaning "LLM-based advisory actor (huntharvest.advisor) that proposes harvest schedules; proposal-only, never finalizes."))
+
+  (class :hunting-trapping-coordination/FieldOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:hunting-trapping-coordination/DomainGovernedArtifact])
+    (:primary-key :hunting-trapping-coordination/operationId)
+    (:required [:hunting-trapping-coordination/operationId :hunting-trapping-coordination/operatorLicenseId :hunting-trapping-coordination/trapInspectionDue :hunting-trapping-coordination/firearmDeploymentAuthorized :hunting-trapping-coordination/startedAt :hunting-trapping-coordination/completedAt :hunting-trapping-coordination/operationStatus :hunting-trapping-coordination/scheduleId])
+    (:invariant "No FieldOperation may proceed without a passing governor check; unresolved conservation flags are hard-gates.")
+    (:meaning "Independent governor actor (huntharvest.governor) enforcing closed-op allowlists, license checks, trap inspection intervals, and season comp"))
+
+  (class :hunting-trapping-coordination/HarvestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hunting-trapping-coordination/DomainGovernedArtifact])
+    (:primary-key :hunting-trapping-coordination/recordId)
+    (:required [:hunting-trapping-coordination/recordId :hunting-trapping-coordination/speciesCode :hunting-trapping-coordination/quantityHarvested :hunting-trapping-coordination/harvestedAt :hunting-trapping-coordination/complianceVerified :hunting-trapping-coordination/auditLedgerEntry :hunting-trapping-coordination/operationId])
+    (:invariant "HarvestRecord entries are append-only; no mutation or deletion is permitted after initial logging.")
+    (:meaning "Append-only audit ledger ensuring harvest records are immutable once logged and traceable to field operations."))
+
+  (class :hunting-trapping-coordination/ComplianceAudit
+    (:extends [:kotoba/Resource])
+    (:implements [:hunting-trapping-coordination/DomainGovernedArtifact])
+    (:primary-key :hunting-trapping-coordination/auditId)
+    (:required [:hunting-trapping-coordination/auditId :hunting-trapping-coordination/auditResult :hunting-trapping-coordination/violationsCount :hunting-trapping-coordination/auditedAt :hunting-trapping-coordination/auditorId :hunting-trapping-coordination/remediationRequired :hunting-trapping-coordination/recordId])
+    (:invariant "A ComplianceAudit must reference at least one HarvestRecord; orphan audits without linked records are rejected.")
+    (:meaning "End-to-end audit verification linking harvest records back through operations, schedules, surveys, and requests."))
+
+  (relation :hunting-trapping-coordination/harvestRequestInitiatesSurvey
+    (:from :hunting-trapping-coordination/HarvestRequest)
+    (:to :hunting-trapping-coordination/WildlifeSurvey)
+    (:foreign-key :hunting-trapping-coordination/requestId))
+
+  (relation :hunting-trapping-coordination/surveyInformsSchedule
+    (:from :hunting-trapping-coordination/WildlifeSurvey)
+    (:to :hunting-trapping-coordination/HarvestSchedule)
+    (:foreign-key :hunting-trapping-coordination/surveyId))
+
+  (relation :hunting-trapping-coordination/scheduleAuthorizesOperation
+    (:from :hunting-trapping-coordination/HarvestSchedule)
+    (:to :hunting-trapping-coordination/FieldOperation)
+    (:foreign-key :hunting-trapping-coordination/scheduleId))
+
+  (relation :hunting-trapping-coordination/operationProducesRecord
+    (:from :hunting-trapping-coordination/FieldOperation)
+    (:to :hunting-trapping-coordination/HarvestRecord)
+    (:foreign-key :hunting-trapping-coordination/operationId))
+
+  (relation :hunting-trapping-coordination/recordSubjectToAudit
+    (:from :hunting-trapping-coordination/HarvestRecord)
+    (:to :hunting-trapping-coordination/ComplianceAudit)
+    (:foreign-key :hunting-trapping-coordination/recordId))
+
+  (action :hunting-trapping-coordination/submit-harvest-request
+    (:target :hunting-trapping-coordination/HarvestRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new harvest request record, initiating the coordination pipeline for a proposed wildlife-harvest operation."))
+
+  (action :hunting-trapping-coordination/conduct-wildlife-survey
+    (:target :hunting-trapping-coordination/WildlifeSurvey)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a wildlife population and habitat condition survey for a target region, including conservation flag assessment."))
+
+  (action :hunting-trapping-coordination/generate-harvest-schedule
+    (:target :hunting-trapping-coordination/HarvestSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a scheduling advisory with quota allocation, season window, and trap setback interval based on survey data."))
+
+  (action :hunting-trapping-coordination/log-harvest-record
+    (:target :hunting-trapping-coordination/HarvestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a harvest record to the audit ledger, documenting species, quantity, and compliance verification status."))
+
+  (action :hunting-trapping-coordination/execute-compliance-audit
+    (:target :hunting-trapping-coordination/ComplianceAudit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a compliance audit against a harvest record chain, checking licensing, season, quota, and conservation requirements."))
+
+  (action :hunting-trapping-coordination/escalate-for-approval
+    (:target :hunting-trapping-coordination/HarvestSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a harvest schedule for human-in-the-loop approval when the governor detects unresolved conservation flags or policy exceptions."))
+
+)
