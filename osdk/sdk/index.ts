@@ -1,23 +1,16 @@
-export {
-  conductWildlifeSurvey,
-  escalateForApproval,
-  executeComplianceAudit,
-  generateHarvestSchedule,
-  logHarvestRecord,
-  submitHarvestRequest,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceAudit,
-  FieldOperation,
-  HarvestRecord,
-  HarvestRequest,
-  HarvestSchedule,
-  WildlifeSurvey,
+  RepositoryAnchor,
+  Isic0170ConceptNode,
+  Isic0170CrosswalkEdge,
+  Isic0170Receipt,
+  Isic0170SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

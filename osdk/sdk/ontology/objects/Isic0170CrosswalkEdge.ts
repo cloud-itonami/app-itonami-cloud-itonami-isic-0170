@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WildlifeSurvey } from './WildlifeSurvey.js';
+import type { Isic0170ConceptNode } from './Isic0170ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarvestRequest {
+export namespace Isic0170CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requestedQuantity'
-    | 'requestedSeason'
-    | 'requestId'
-    | 'speciesCode'
-    | 'submittedAt'
-    | 'targetRegion'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest';
 
   export interface Links {
-    readonly surveys: WildlifeSurvey.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0170ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -63,39 +82,33 @@ export namespace HarvestRequest {
     /**
      *   property status: active
      *
-     *   display name: 'RequestedQuantity'
+     *   display name: 'MappingRelation'
      */
-    readonly requestedQuantity: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedSeason'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestedSeason: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeciesCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly speciesCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetRegion'
-     */
-    readonly targetRegion: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,47 +118,41 @@ export namespace HarvestRequest {
     /**
      *   property status: active
      *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarvestRequest, HarvestRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0170CrosswalkEdge, Isic0170CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRequest.Props = keyof HarvestRequest.Props,
-  > = $Osdk.Instance<HarvestRequest, OPTIONS, K>;
+    K extends keyof Isic0170CrosswalkEdge.Props = keyof Isic0170CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0170CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRequest.Props = keyof HarvestRequest.Props,
+    K extends keyof Isic0170CrosswalkEdge.Props = keyof Isic0170CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarvestRequest extends $ObjectTypeDefinition {
+export interface Isic0170CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarvestRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isic0170CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarvestRequest.ObjectSet;
-    props: HarvestRequest.Props;
-    linksType: HarvestRequest.Links;
-    strictProps: HarvestRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'HarvestRequest';
-    description: 'An incoming request for a commercial or licensed wildlife-harvest operation, initiating the coordination pipeline.';
-    displayName: 'Harvest Request';
+    objectSet: Isic0170CrosswalkEdge.ObjectSet;
+    props: Isic0170CrosswalkEdge.Props;
+    linksType: Isic0170CrosswalkEdge.Links;
+    strictProps: Isic0170CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0170CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0170 concepts to external registries.';
+    displayName: 'ISIC-0170 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,42 @@ export interface HarvestRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      surveys: $ObjectMetadata.Link<WildlifeSurvey, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic0170ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,39 +217,33 @@ export interface HarvestRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestedQuantity'
+       *   display name: 'MappingRelation'
        */
-      requestedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedSeason'
+       *   display name: 'OntologyVerificationState'
        */
-      requestedSeason: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeciesCode'
+       *   display name: 'TargetConceptCode'
        */
-      speciesCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetRegion'
-       */
-      targetRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,31 +253,25 @@ export interface HarvestRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HarvestRequest';
+    rid: 'ri.Isic0170CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarvestRequest = {
+export const Isic0170CrosswalkEdge = {
   type: 'object',
-  apiName: 'HarvestRequest',
+  apiName: 'Isic0170CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarvestRequest',
+    rid: 'ri.Isic0170CrosswalkEdge',
   },
-} satisfies HarvestRequest & { internalDoNotUseMetadata: { rid: string } } as HarvestRequest;
+} satisfies Isic0170CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0170CrosswalkEdge;

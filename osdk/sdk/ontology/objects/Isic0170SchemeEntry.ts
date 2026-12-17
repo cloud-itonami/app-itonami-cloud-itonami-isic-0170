@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FieldOperation } from './FieldOperation.js';
-import type { ComplianceAudit } from './ComplianceAudit.js';
+import type { Isic0170ConceptNode } from './Isic0170ConceptNode.js';
+import type { Isic0170Receipt } from './Isic0170Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarvestRecord {
+export namespace Isic0170SchemeEntry {
   export type PropertyKeys =
-    | 'auditLedgerEntry'
-    | 'complianceVerified'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harvestedAt'
-    | 'operationId'
-    | 'quantityHarvested'
-    | 'recordId'
-    | 'speciesCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly audits: ComplianceAudit.ObjectSet;
-    readonly producingOperation: $SingleLinkAccessor<FieldOperation>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic0170ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic0170Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerEntry'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly auditLedgerEntry: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +88,33 @@ export namespace HarvestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HarvestedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly harvestedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityHarvested'
+     *   display name: 'RevisionLabel'
      */
-    readonly quantityHarvested: $PropType['integer'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'SchemeCode'
      */
-    readonly recordId: $PropType['string'];
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeciesCode'
+     *   display name: 'SchemeEntryId'
      */
-    readonly speciesCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace HarvestRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarvestRecord, HarvestRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0170SchemeEntry, Isic0170SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRecord.Props = keyof HarvestRecord.Props,
-  > = $Osdk.Instance<HarvestRecord, OPTIONS, K>;
+    K extends keyof Isic0170SchemeEntry.Props = keyof Isic0170SchemeEntry.Props,
+  > = $Osdk.Instance<Isic0170SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRecord.Props = keyof HarvestRecord.Props,
+    K extends keyof Isic0170SchemeEntry.Props = keyof Isic0170SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarvestRecord extends $ObjectTypeDefinition {
+export interface Isic0170SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarvestRecord';
-  primaryKeyApiName: 'recordId';
+  apiName: 'Isic0170SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarvestRecord.ObjectSet;
-    props: HarvestRecord.Props;
-    linksType: HarvestRecord.Links;
-    strictProps: HarvestRecord.StrictProps;
-    requiredProps: 'recordId';
-    apiName: 'HarvestRecord';
-    description: 'An append-only record of a completed harvest, logged for compliance audit and traceability.';
-    displayName: 'Harvest Record';
+    objectSet: Isic0170SchemeEntry.ObjectSet;
+    props: Isic0170SchemeEntry.Props;
+    linksType: Isic0170SchemeEntry.Links;
+    strictProps: Isic0170SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic0170SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-0170).';
+    displayName: 'ISIC-0170 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +166,39 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      audits: $ObjectMetadata.Link<ComplianceAudit, true>;
-      producingOperation: $ObjectMetadata.Link<FieldOperation, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic0170ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic0170Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerEntry'
+       *   display name: 'CanonicalParentScheme'
        */
-      auditLedgerEntry: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +226,33 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarvestedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      harvestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityHarvested'
+       *   display name: 'RevisionLabel'
        */
-      quantityHarvested: $PropertyDef<'integer', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'SchemeCode'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeciesCode'
+       *   display name: 'SchemeEntryId'
        */
-      speciesCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HarvestRecord';
+    rid: 'ri.Isic0170SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarvestRecord = {
+export const Isic0170SchemeEntry = {
   type: 'object',
-  apiName: 'HarvestRecord',
+  apiName: 'Isic0170SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarvestRecord',
+    rid: 'ri.Isic0170SchemeEntry',
   },
-} satisfies HarvestRecord & { internalDoNotUseMetadata: { rid: string } } as HarvestRecord;
+} satisfies Isic0170SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic0170SchemeEntry;

@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/hunting-trapping-coordination-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isic-0170-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-017-v1';
 /**
