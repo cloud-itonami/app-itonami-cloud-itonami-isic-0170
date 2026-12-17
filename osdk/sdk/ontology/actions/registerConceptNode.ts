@@ -8,29 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace executeComplianceAudit {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditedAt: {
-      displayName: 'AuditedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    auditId: {
-      displayName: 'AuditId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    auditorId: {
-      displayName: 'AuditorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    auditResult: {
-      displayName: 'AuditResult';
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +59,35 @@ export namespace executeComplianceAudit {
       nullable: false;
       type: 'string';
     };
-    recordId: {
-      displayName: 'RecordId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    remediationRequired: {
-      displayName: 'RemediationRequired';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,25 +101,19 @@ export namespace executeComplianceAudit {
       nullable: false;
       type: 'string';
     };
-    violationsCount: {
-      displayName: 'ViolationsCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Runs a compliance audit against a harvest record chain, checking licensing, season, quota, and conservation requirements.
+   * Deterministically register a ISIC-0170 concept node from the official codebook.
    */
   export interface Params {
-    readonly auditedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly auditorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditResult: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,83 +123,89 @@ export namespace executeComplianceAudit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly remediationRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly violationsCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs a compliance audit against a harvest record chain, checking licensing, season, quota, and conservation requirements.
+     * Deterministically register a ISIC-0170 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: executeComplianceAudit.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<executeComplianceAudit.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Runs a compliance audit against a harvest record chain, checking licensing, season, quota, and conservation requirements.
+ * Deterministically register a ISIC-0170 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} auditedAt
- * @param {ActionParam.PrimitiveType<"string">} auditId
- * @param {ActionParam.PrimitiveType<"string">} [auditorId]
- * @param {ActionParam.PrimitiveType<"string">} auditResult
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [recordId]
- * @param {ActionParam.PrimitiveType<"boolean">} [remediationRequired]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} violationsCount
  */
-export interface executeComplianceAudit extends ActionDefinition<executeComplianceAudit.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'executeComplianceAudit';
-    description: 'Runs a compliance audit against a harvest record chain, checking licensing, season, quota, and conservation requirements.';
-    displayName: 'Execute Compliance Audit';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0170 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ComplianceAudit: {
+      Isic0170ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: executeComplianceAudit.ParamsDefinition;
-    rid: 'ri.action.execute-compliance-audit';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'execute-compliance-audit';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: executeComplianceAudit.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'executeComplianceAudit';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'execute-compliance-audit';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const executeComplianceAudit: executeComplianceAudit = {
-  apiName: 'executeComplianceAudit',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'execute-compliance-audit',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

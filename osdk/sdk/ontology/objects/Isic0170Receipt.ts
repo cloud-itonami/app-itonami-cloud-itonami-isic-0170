@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HarvestRequest } from './HarvestRequest.js';
-import type { HarvestSchedule } from './HarvestSchedule.js';
+import type { Isic0170SchemeEntry } from './Isic0170SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WildlifeSurvey {
+export namespace Isic0170Receipt {
   export type PropertyKeys =
-    | 'conservationFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'habitatConditionScore'
-    | 'methodology'
-    | 'populationEstimate'
-    | 'regionCode'
-    | 'requestId'
-    | 'surveyedAt'
-    | 'surveyId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly initiatingRequest: $SingleLinkAccessor<HarvestRequest>;
-    readonly schedules: HarvestSchedule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0170SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConservationFlag'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly conservationFlag: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,45 +70,39 @@ export namespace WildlifeSurvey {
     /**
      *   property status: active
      *
-     *   display name: 'HabitatConditionScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly habitatConditionScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Methodology'
+     *   display name: 'ReceiptId'
      */
-    readonly methodology: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PopulationEstimate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly populationEstimate: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RootCid'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requestId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyedAt'
+     *   display name: 'StorageBackend'
      */
-    readonly surveyedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SurveyId'
-     */
-    readonly surveyId: $PropType['string'];
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace WildlifeSurvey {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WildlifeSurvey, WildlifeSurvey.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0170Receipt, Isic0170Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WildlifeSurvey.Props = keyof WildlifeSurvey.Props,
-  > = $Osdk.Instance<WildlifeSurvey, OPTIONS, K>;
+    K extends keyof Isic0170Receipt.Props = keyof Isic0170Receipt.Props,
+  > = $Osdk.Instance<Isic0170Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WildlifeSurvey.Props = keyof WildlifeSurvey.Props,
+    K extends keyof Isic0170Receipt.Props = keyof Isic0170Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WildlifeSurvey extends $ObjectTypeDefinition {
+export interface Isic0170Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WildlifeSurvey';
-  primaryKeyApiName: 'surveyId';
+  apiName: 'Isic0170Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WildlifeSurvey.ObjectSet;
-    props: WildlifeSurvey.Props;
-    linksType: WildlifeSurvey.Links;
-    strictProps: WildlifeSurvey.StrictProps;
-    requiredProps: 'surveyId';
-    apiName: 'WildlifeSurvey';
-    description: 'A survey record documenting wildlife population density and habitat conditions in a target region.';
-    displayName: 'Wildlife Population Survey';
+    objectSet: Isic0170Receipt.ObjectSet;
+    props: Isic0170Receipt.Props;
+    linksType: Isic0170Receipt.Links;
+    strictProps: Isic0170Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0170Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0170.';
+    displayName: 'ISIC-0170 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,24 @@ export interface WildlifeSurvey extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      initiatingRequest: $ObjectMetadata.Link<HarvestRequest, false>;
-      schedules: $ObjectMetadata.Link<HarvestSchedule, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0170SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'surveyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConservationFlag'
+       *   display name: 'CanonicalTargetId'
        */
-      conservationFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,45 +205,39 @@ export interface WildlifeSurvey extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HabitatConditionScore'
+       *   display name: 'OntologyVerificationState'
        */
-      habitatConditionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Methodology'
+       *   display name: 'ReceiptId'
        */
-      methodology: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationEstimate'
+       *   display name: 'RepositoryAnchorId'
        */
-      populationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RootCid'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'SchemeEntryId'
        */
-      requestId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyedAt'
+       *   display name: 'StorageBackend'
        */
-      surveyedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SurveyId'
-       */
-      surveyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface WildlifeSurvey extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WildlifeSurvey';
+    rid: 'ri.Isic0170Receipt';
     status: 'ACTIVE';
-    titleProperty: 'surveyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WildlifeSurvey = {
+export const Isic0170Receipt = {
   type: 'object',
-  apiName: 'WildlifeSurvey',
+  apiName: 'Isic0170Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'surveyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WildlifeSurvey',
+    rid: 'ri.Isic0170Receipt',
   },
-} satisfies WildlifeSurvey & { internalDoNotUseMetadata: { rid: string } } as WildlifeSurvey;
+} satisfies Isic0170Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0170Receipt;
